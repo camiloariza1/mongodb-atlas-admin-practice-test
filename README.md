@@ -2,7 +2,7 @@
 
 A static, zero-dependency practice test web app for the **MongoDB Certified Associate Atlas Administrator** certification path, featuring:
 
-- **70 scenario-based questions** across all 5 exam domains (14 questions per domain: 60 single-select + 10 multi-select)
+- **70 scenario-based questions** across all 6 exam domains (66 single-select + 4 multi-select), transcribed from the official question set
 - **Immediate answer feedback** with green/red visual indicators and detailed `Why <Letter>:` explanations
 - **Live question navigator sidebar** with progress counter (`Answered: X / 70`) and color-coded status dots
 - **Finish & Review score screen** showing percentage score, correct/incorrect totals, and missed questions grouped by domain with one-click review

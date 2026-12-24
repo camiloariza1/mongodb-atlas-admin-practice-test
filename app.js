@@ -1,9 +1,9 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY_ANSWERS = "atlas_admin_practice_answers_v2";
+  const STORAGE_KEY_ANSWERS = "atlas_admin_practice_answers_v3";
   const STORAGE_KEY_THEME = "atlas_admin_practice_theme_v1";
-  const LETTERS = ["A", "B", "C", "D"];
+  const LETTERS = ["A", "B", "C", "D", "E"];
 
   const questions = window.QUESTIONS || [];
   const domains = window.EXAM_DOMAINS || [];
@@ -271,7 +271,8 @@
         <span class="q-scenario">${escapeHtml(q.domain)}</span>
         ${multiBadgeHtml}
       </div>
-      <div class="q-situation">${formatText(q.situation)}</div>
+      ${q.situation ? `<div class="q-situation">${formatText(q.situation)}</div>` : ""}
+      ${q.code ? `<pre class="q-code-block"><code>${escapeHtml(q.code)}</code></pre>` : ""}
       <h2 class="q-prompt">${formatText(q.prompt)}</h2>
       ${selectHintHtml}
       <div class="options" role="group" aria-label="Answer choices">
@@ -379,6 +380,7 @@
                   </button>
                   <p class="missed-situation">${formatText(q.situation)}</p>
                   <p class="missed-prompt">${formatText(q.prompt)}</p>
+                  ${q.code ? `<pre class="q-code-block"><code>${escapeHtml(q.code)}</code></pre>` : ""}
                   <div class="missed-answers">
                     <span class="missed-tag yours">
                       Your answer: ${formatOptionSummary(q, chosen)}

@@ -6,7 +6,7 @@ Instructions for AI coding agents working in this repository.
 
 Static, zero-dependency practice test web app for the **MongoDB Certified Associate Atlas Administrator** certification path. No build step, no bundler, no frontend framework.
 
-- **Questions:** 70 original scenario-based questions in `questions.js` (14 per domain: 60 single-select + 10 multi-select)
+- **Questions:** 70 original scenario-based questions in `questions.js` (66 single-select + 4 multi-select) mapped to the six official exam domains
 - **Decision Cards:** 14 study cards in `decision-cards.js`
 - **UI & State:** `index.html`, `styles.css`, `app.js` (progress and theme stored in `localStorage`)
 - **Server:** `server.js` serves only an explicit allowlist of static files (`ALLOWED_FILES`) on `process.env.PORT || 8080`
@@ -16,9 +16,10 @@ Static, zero-dependency practice test web app for the **MongoDB Certified Associ
 - Keep everything zero-dependency (Vanilla HTML/CSS/JS + Node built-in `node:http`, `node:fs`, `node:path`).
 - If adding a new static asset served by Cloud Run, add its filename to `ALLOWED_FILES` in `server.js`.
 - Every question in `questions.js` must have:
-  - 4 options (`options.length === 4`)
-  - Single-select: `correct` as integer `0..3`, and `explanation` starting with `Why <Letter>:`
-  - Multi-select: `multiSelect: true`, `selectCount: <N>`, `correct` as sorted array of indices, and `explanation` starting with `Why <L1> & <L2>:`
+  - `options` as an array of 4 or 5 answer choices
+  - Single-select: `correct` as integer index into `options`, and `explanation` starting with `Why <Letter>:`
+  - Multi-select: `multiSelect: true`, `selectCount: <N>`, `correct` as sorted array of indices, and `explanation` starting with `Why <L1> & <L2>:` (or `Why <L1> & <L2> & <L3>:` for three correct answers)
+  - Optional `situation`, `prompt`, and `code` fields (rendered in that order; `code` uses a `<pre>` block)
 - Run syntax and bank checks after editing JS files:
 
 ```bash
@@ -27,9 +28,9 @@ node -e '
 const fs = require("fs");
 global.window = {};
 eval(fs.readFileSync("questions.js", "utf8"));
-const letters = ["A","B","C","D"];
+const letters = ["A","B","C","D","E"];
 for (const q of window.QUESTIONS) {
-  if (q.options.length !== 4) throw new Error("Q" + q.id + " options != 4");
+  if (![4, 5].includes(q.options.length)) throw new Error("Q" + q.id + " invalid options length");
   const prefix = q.multiSelect
     ? `Why ${q.correct.map(i => letters[i]).join(" & ")}:`
     : `Why ${letters[q.correct]}:`;

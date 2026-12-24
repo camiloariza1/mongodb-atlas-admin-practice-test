@@ -33,6 +33,7 @@
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
   const finishBtn = document.getElementById("finishBtn");
+  const startOverBtn = document.getElementById("startOverBtn");
 
   const questionContainer = document.getElementById("questionContainer");
   const summaryContainer = document.getElementById("summaryContainer");
@@ -54,6 +55,20 @@
     } catch (_) {
       // Ignore storage quota or sandbox restrictions
     }
+  }
+
+  function resetExam() {
+    answers = {};
+    pendingMulti = {};
+    saveAnswers();
+    currentIndex = 0;
+    showingSummary = false;
+    if (activeView !== "practice") {
+      setView("practice");
+    } else {
+      render();
+    }
+    mainContent.scrollTop = 0;
   }
 
   function isCorrectAnswer(q, chosen) {
@@ -452,15 +467,7 @@
 
     const restartBtn = document.getElementById("restartBtn");
     if (restartBtn) {
-      restartBtn.addEventListener("click", () => {
-        answers = {};
-        pendingMulti = {};
-        saveAnswers();
-        currentIndex = 0;
-        showingSummary = false;
-        render();
-        mainContent.scrollTop = 0;
-      });
+      restartBtn.addEventListener("click", resetExam);
     }
 
     const backBtn = document.getElementById("backToQuestionsBtn");
@@ -552,6 +559,11 @@
     showingSummary = true;
     render();
     mainContent.scrollTop = 0;
+  });
+
+  startOverBtn.addEventListener("click", () => {
+    if (!window.confirm("Start over and clear all your answers?")) return;
+    resetExam();
   });
 
   // Boot

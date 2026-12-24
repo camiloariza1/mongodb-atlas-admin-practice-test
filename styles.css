@@ -939,6 +939,10 @@ body.dark-theme .option.selected .option-letter {
     gap: 6px;
   }
 
+  #startOverBtn {
+    grid-column: 1 / -1;
+  }
+
   .score-grid {
     gap: 10px;
   }

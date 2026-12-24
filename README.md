@@ -4,10 +4,11 @@ A static, zero-dependency practice test web app for the **MongoDB Certified Asso
 
 - **70 scenario-based questions** across all 6 exam domains (66 single-select + 4 multi-select), transcribed from the official question set
 - **Immediate answer feedback** with green/red visual indicators and detailed `Why <Letter>:` explanations
-- **Live question navigator sidebar** with progress counter (`Answered: X / 70`) and color-coded status dots
-- **Finish & Review score screen** showing percentage score, correct/incorrect totals, and missed questions grouped by domain with one-click review
+- **Live question navigator** with progress counter (`Answered: X / 70`), domain groups, and color-coded status dots plus ✓/✗ state markers; a persistent sidebar on desktop and an off-canvas drawer (`☰ Q 12/70`) on phones and tablets
+- **Phone-first layout**: compact single-row top bar, bottom Prev / Next / Finish & Review action bar, sticky multi-select submit bar, safe-area support, and hover effects limited to mouse/trackpad devices
+- **Finish & Review score screen** showing percentage score, correct/incorrect totals, and missed questions grouped by domain with one-click review (actions appear above the breakdown on phones)
 - **14 high-yield Decision Cards** for rapid pre-exam review
-- **Light & Dark themes** and automatic progress persistence via `localStorage`
+- **Light & Dark themes** and automatic persistence via `localStorage` (answers, theme, current question, active view, and in-progress multi-select choices)
 
 **Live site:** https://mongodb-atlas-admin-practice-test.vercel.app
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MongoDB Atlas Administrator — Practice Test</title>
   <meta
     name="description"
@@ -12,18 +12,47 @@
 </head>
 <body>
   <div id="appShell" class="shell">
-    <!-- Left Sidebar (Question Navigator) -->
+    <!-- Left Sidebar (Question Navigator; off-canvas drawer on mobile) -->
     <aside id="sidebar" class="sidebar" aria-label="Question navigation">
       <div class="sidebar-header">
-        <div class="sidebar-title">QUESTIONS</div>
-        <div id="sidebarProgress" class="sidebar-progress">Answered: 0 / 70</div>
+        <div class="sidebar-heading">
+          <div class="sidebar-title">QUESTIONS</div>
+          <div id="sidebarProgress" class="sidebar-progress">Answered: 0 / 70</div>
+        </div>
+        <button
+          id="sidebarCloseBtn"
+          class="sidebar-close"
+          type="button"
+          aria-label="Close question navigator"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
       </div>
-      <nav id="sidebarList" class="sidebar-scroll"></nav>
+      <nav id="sidebarList" class="sidebar-scroll" aria-label="Questions"></nav>
+      <div class="sidebar-footer">
+        <button id="drawerStartOverBtn" class="btn btn-secondary sidebar-start-over" type="button">
+          Start Over
+        </button>
+      </div>
     </aside>
+
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true" hidden></div>
 
     <!-- Main Column -->
     <div class="main">
       <header class="topbar">
+        <button
+          id="drawerTrigger"
+          class="drawer-trigger"
+          type="button"
+          aria-label="Open question navigator"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <span class="drawer-trigger-icon" aria-hidden="true">☰</span>
+          <span id="drawerTriggerLabel" class="drawer-trigger-label">Q 1/70</span>
+        </button>
+
         <h1 class="topbar-title">MongoDB Atlas Administrator — Practice Test</h1>
 
         <div class="view-tabs" role="tablist" aria-label="Study views">
@@ -35,7 +64,8 @@
             aria-controls="practiceView"
             type="button"
           >
-            Practice test
+            <span class="tab-label-long">Practice test</span>
+            <span class="tab-label-short" aria-hidden="true">Practice</span>
           </button>
           <button
             id="tabCards"
@@ -45,7 +75,8 @@
             aria-controls="cardsView"
             type="button"
           >
-            Decision cards
+            <span class="tab-label-long">Decision cards</span>
+            <span class="tab-label-short" aria-hidden="true">Cards</span>
           </button>
         </div>
 
@@ -54,13 +85,14 @@
           class="theme-toggle"
           type="button"
           aria-pressed="false"
-          aria-label="Toggle dark mode"
+          aria-label="Switch to dark mode"
         >
-          🌙 Dark
+          <span id="themeIcon" class="theme-icon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="theme-label">Dark</span>
         </button>
 
         <div id="testControls" class="test-controls">
-          <span id="questionCounter" class="q-counter">1 / 70</span>
+          <span id="questionCounter" class="q-counter" aria-label="Question 1 of 70">1 / 70</span>
           <button id="prevBtn" class="btn btn-secondary" type="button" disabled>
             &larr; Prev
           </button>
@@ -88,14 +120,28 @@
           <div class="cards-header">
             <h2>Decision cards</h2>
             <p>
-              High-yield MongoDB Atlas Administrator mental models, tradeoffs, and common exam traps across all five certification domains.
+              High-yield MongoDB Atlas Administrator mental models, tradeoffs, and common exam traps across all six certification domains.
             </p>
           </div>
           <div id="cardsGrid" class="cards-grid"></div>
         </section>
       </main>
+
+      <nav id="bottomNav" class="bottom-nav" aria-label="Exam navigation">
+        <button id="mobilePrevBtn" class="btn btn-secondary bottom-btn" type="button" disabled>
+          &larr; Prev
+        </button>
+        <button id="mobileNextBtn" class="btn btn-secondary bottom-btn" type="button">
+          Next &rarr;
+        </button>
+        <button id="mobileFinishBtn" class="btn btn-primary bottom-btn" type="button">
+          Finish &amp; Review
+        </button>
+      </nav>
     </div>
   </div>
+
+  <div id="liveRegion" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <script src="questions.js"></script>
   <script src="decision-cards.js"></script>

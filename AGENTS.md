@@ -8,7 +8,7 @@ Static, zero-dependency practice test web app for the **MongoDB Certified Associ
 
 - **Questions:** 70 original scenario-based questions in `questions.js` (66 single-select + 4 multi-select) mapped to the six official exam domains
 - **Decision Cards:** 14 study cards in `decision-cards.js`
-- **UI & State:** `index.html`, `styles.css`, `app.js` (progress and theme stored in `localStorage`)
+- **UI & State:** `index.html`, `styles.css`, `app.js` (answers `atlas_admin_practice_answers_v3`, theme `atlas_admin_practice_theme_v1`, and session position/view/pending multi-select `atlas_admin_practice_session_v1` stored in `localStorage`). Desktop uses the persistent sidebar; `<=900px` uses an off-canvas drawer, compact top bar, and bottom action bar. Hover effects are gated behind `@media (hover: hover) and (pointer: fine)`.
 - **Server:** `server.js` serves only an explicit allowlist of static files (`ALLOWED_FILES`) on `process.env.PORT || 8080`
 
 ## Conventions

@@ -14,7 +14,7 @@ Static, zero-dependency practice test web app for the **MongoDB Certified Associ
 ## Conventions
 
 - Keep everything zero-dependency (Vanilla HTML/CSS/JS + Node built-in `node:http`, `node:fs`, `node:path`).
-- If adding a new static asset served by Cloud Run, add its filename to `ALLOWED_FILES` in `server.js`.
+- If adding a new static asset, add its filename to `ALLOWED_FILES` in `server.js` and to the `buildCommand` copy list in `vercel.json`.
 - Every question in `questions.js` must have:
   - `options` as an array of 4 or 5 answer choices
   - Single-select: `correct` as integer index into `options`, and `explanation` starting with `Why <Letter>:`
@@ -40,44 +40,34 @@ console.log("Validated", window.QUESTIONS.length, "questions");
 '
 ```
 
-## Deploying to Google Cloud Run
+## Deploying to Vercel
 
-- **Project:** `liquid-world-l3zd3` (Google Cloud Starter Tier, also set in `.firebaserc`)
-- **Service:** `mongodb-atlas-practice`
-- **Region:** `us-west2` (canonical project region — do not deploy to a secondary region)
-- **Live URL:** `https://mongodb-atlas-practice-323012346725.us-west2.run.app`
+- **Project:** `mongodb-atlas-admin-practice-test`
+- **Vercel scope:** `camiloariza1s-projects`
+- **Live URL:** `https://mongodb-atlas-admin-practice-test.vercel.app`
+- **Production branch:** `main`
+- **GitHub repo:** `camiloariza1/mongodb-atlas-admin-practice-test`
 
-### Deploy Command
+### Automatic Deploy
+
+Every push to `main` triggers a production deployment through the Vercel GitHub integration.
+
+### Manual Deploy
 
 ```bash
-CLOUDSDK_CORE_INTERACTIVE_UX_STYLE=OFF gcloud alpha run deploy mongodb-atlas-practice \
-  --project=liquid-world-l3zd3 \
-  --source . \
-  --no-build \
-  --base-image=nodejs22 \
-  --run-upload \
-  --region=us-west2 \
-  --allow-unauthenticated \
-  --labels=managed-by=antigravity \
-  --max=1 \
-  --no-cpu-boost \
-  --quiet
+npx vercel@latest --prod
 ```
 
-### Starter Tier Rules
+### Static Build Rules
 
-- Always keep `--no-build --base-image=nodejs22 --run-upload --max=1 --no-cpu-boost`.
-- Never run `gcloud services enable`, `gcloud builds submit`, or `gcloud billing projects link` on this Starter Tier project.
-- Keep `.gcloudignore` excluding `.git/`, `.env*`, and `README.md`.
+- Deployment uses `vercel.json`, which copies `index.html`, `styles.css`, `app.js`, `questions.js`, and `decision-cards.js` into `dist/`.
+- If adding any new static asset, update the `buildCommand` copy list in `vercel.json`.
+- `server.js` is only for local preview with `npm start`; do not deploy it as a Vercel serverless function.
 
 ### Verify After Deploy
 
 ```bash
-gcloud run services describe mongodb-atlas-practice \
-  --project=liquid-world-l3zd3 \
-  --region=us-west2 \
-  --format="yaml(status.conditions)" \
-  --quiet
+curl -sS -I https://mongodb-atlas-admin-practice-test.vercel.app/ | head
 ```
 
-Ensure the `Ready` condition has `status: 'True'`.
+Confirm HTTP `200` and that the page/assets are served by `server: Vercel`.

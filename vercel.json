@@ -1,0 +1,6 @@
+{
+  "version": 2,
+  "framework": null,
+  "buildCommand": "mkdir -p dist && cp index.html styles.css app.js questions.js decision-cards.js dist",
+  "outputDirectory": "dist"
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MongoDB Atlas Administrator — Practice Test</title>
+  <meta
+    name="description"
+    content="Interactive 70-question practice test (single- and multi-select) and decision cards for the MongoDB Certified Associate Atlas Administrator Path exam, with instant explanations and score review."
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="appShell" class="shell">
+    <!-- Left Sidebar (Question Navigator) -->
+    <aside id="sidebar" class="sidebar" aria-label="Question navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-header-top">
+          <div class="sidebar-title">QUESTIONS</div>
+          <button
+            id="manageCustomBtn"
+            class="sidebar-manage-btn hidden"
+            type="button"
+            title="Import or clear custom questions"
+          >
+            Manage
+          </button>
+        </div>
+        <div id="sidebarProgress" class="sidebar-progress">Answered: 0 / 70</div>
+      </div>
+      <nav id="sidebarList" class="sidebar-scroll"></nav>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main">
+      <header class="topbar">
+        <h1 class="topbar-title">MongoDB Atlas Administrator — Practice Test</h1>
+
+        <div id="bankTabs" class="view-tabs" role="tablist" aria-label="Question bank">
+          <button
+            id="bankBuiltin"
+            class="view-tab active"
+            role="tab"
+            aria-selected="true"
+            type="button"
+          >
+            Built-in (70)
+          </button>
+          <button
+            id="bankCustom"
+            class="view-tab"
+            role="tab"
+            aria-selected="false"
+            type="button"
+          >
+            Custom Set (0)
+          </button>
+        </div>
+
+        <div class="view-tabs" role="tablist" aria-label="Study views">
+          <button
+            id="tabPractice"
+            class="view-tab active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="practiceView"
+            type="button"
+          >
+            Practice test
+          </button>
+          <button
+            id="tabCards"
+            class="view-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="cardsView"
+            type="button"
+          >
+            Decision cards
+          </button>
+        </div>
+
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle dark mode"
+        >
+          🌙 Dark
+        </button>
+
+        <div id="testControls" class="test-controls">
+          <span id="questionCounter" class="q-counter">1 / 70</span>
+          <button id="prevBtn" class="btn btn-secondary" type="button" disabled>
+            &larr; Prev
+          </button>
+          <button id="nextBtn" class="btn btn-secondary" type="button">
+            Next &rarr;
+          </button>
+          <button id="finishBtn" class="btn btn-primary" type="button">
+            Finish &amp; Review
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="content">
+        <!-- Practice Test View -->
+        <section id="practiceView" class="view-section" role="tabpanel" aria-labelledby="tabPractice">
+          <div id="questionContainer" class="question-container"></div>
+          <div id="summaryContainer" class="summary-container hidden"></div>
+        </section>
+
+        <!-- Decision Cards View -->
+        <section id="cardsView" class="view-section hidden" role="tabpanel" aria-labelledby="tabCards">
+          <div class="cards-header">
+            <h2>Decision cards</h2>
+            <p>
+              High-yield MongoDB Atlas Administrator mental models, tradeoffs, and common exam traps across all five certification domains.
+            </p>
+          </div>
+          <div id="cardsGrid" class="cards-grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="decision-cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

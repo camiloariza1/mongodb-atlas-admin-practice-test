@@ -41,7 +41,7 @@ window.QUESTIONS = [
     "domain": "MongoDB Architecture and Core Operations",
     "situation": "A MongoDB developer is building a pipeline to count the number of individual sales above a threshold.\n\nThe pipeline is:",
     "prompt": "The result is an empty array.\n\nWhat change should be made to get the expected result?",
-    "code": "db.sales.aggregate([\n{\n$group: {\n_id: \"$category\",\ncount: { $sum: 1 }\n}\n},\n{\n$match: {\namount: { $gt: 100 }\n}\n},\n{\n$sort: {\ncount: -1\n}\n}\n])",
+    "code": "db.sales.aggregate([\n  {\n    $group: {\n      _id: \"$category\",\n      count: { $sum: 1 }\n    }\n  },\n  {\n    $match: {\n      amount: { $gt: 100 }\n    }\n  },\n  {\n    $sort: {\n      count: -1\n    }\n  }\n])",
     "options": [
       "Add a `$limit` stage before `$group`",
       "Place `$match` before `$group`",
